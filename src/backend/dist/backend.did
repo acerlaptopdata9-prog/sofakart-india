@@ -1,0 +1,334 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   createdAt: Timestamp;
+   email: opt text;
+   name: text;
+   phone: opt text;
+   savedAddresses: vec Address;
+   updatedAt: Timestamp;
+   wishlist: vec ProductId;
+ };
+type UserId = principal;
+type Timestamp = int;
+type Style = 
+ variant {
+   contemporary;
+   midCentury;
+   modern;
+   traditional;
+ };
+type SalesStats = 
+ record {
+   avgOrderValueInr: nat;
+   ordersThisMonth: nat;
+   revenueThisMonthInr: nat;
+   topProducts: vec ProductStat;
+   totalOrders: nat;
+   totalRevenueInr: nat;
+ };
+type SalesAnalytics = 
+ record {
+   ordersByStatus: vec record {
+                         OrderStatus;
+                         nat;
+                       };
+   topProducts: vec record {
+                      ProductId;
+                      nat;
+                    };
+   totalOrders: nat;
+   totalRevenueInr: nat;
+ };
+type PromoValidation = 
+ variant {
+   invalid: text;
+   valid: record {
+            discountInr: nat;
+            discountPercent: nat;
+          };
+ };
+type PromoCodeInput = 
+ record {
+   code: text;
+   discountPercent: nat;
+   expiresAt: opt Timestamp;
+   maxDiscountInr: opt nat;
+   minOrderInr: nat;
+ };
+type PromoCode = 
+ record {
+   code: text;
+   discountPercent: nat;
+   expiresAt: opt Timestamp;
+   isActive: bool;
+   maxDiscountInr: opt nat;
+   minOrderInr: nat;
+ };
+type ProductStat = 
+ record {
+   productId: ProductId;
+   productName: text;
+   revenueInr: nat;
+   unitsSold: nat;
+ };
+type ProductInput = 
+ record {
+   careInstructions: text;
+   category: Category;
+   description: text;
+   dimensions: Dimensions;
+   images: vec ExternalBlob;
+   material: Material;
+   name: text;
+   priceInr: nat;
+   stockCount: nat;
+   style: Style;
+   warrantyYears: nat;
+   weightKg: float64;
+ };
+type ProductId = nat;
+type ProductFilter = 
+ record {
+   category: opt Category;
+   material: opt Material;
+   maxPriceInr: opt nat;
+   minPriceInr: opt nat;
+   minRating: opt float64;
+   searchText: opt text;
+   style: opt Style;
+ };
+type Product = 
+ record {
+   careInstructions: text;
+   category: Category;
+   createdAt: Timestamp;
+   description: text;
+   dimensions: Dimensions;
+   id: ProductId;
+   images: vec ExternalBlob;
+   material: Material;
+   name: text;
+   priceInr: nat;
+   rating: float64;
+   reviewCount: nat;
+   stockCount: nat;
+   style: Style;
+   updatedAt: Timestamp;
+   warrantyYears: nat;
+   weightKg: float64;
+ };
+type PaymentMethod = 
+ variant {
+   card;
+   cod;
+   emi;
+   netBanking;
+   upi;
+   wallet;
+ };
+type OrderStatusEntry = 
+ record {
+   note: opt text;
+   status: OrderStatus;
+   timestamp: Timestamp;
+ };
+type OrderStatusBreakdown = 
+ record {
+   cancelled: nat;
+   confirmed: nat;
+   delivered: nat;
+   outForDelivery: nat;
+   processing: nat;
+   shipped: nat;
+ };
+type OrderStatus = 
+ variant {
+   cancelled;
+   confirmed;
+   delivered;
+   outForDelivery;
+   processing;
+   shipped;
+ };
+type OrderItemInput = 
+ record {
+   productId: ProductId;
+   quantity: nat;
+ };
+type OrderItem = 
+ record {
+   priceInr: nat;
+   productId: ProductId;
+   productName: text;
+   quantity: nat;
+ };
+type OrderInput = 
+ record {
+   deliveryAddress: Address;
+   items: vec OrderItemInput;
+   paymentMethod: PaymentMethod;
+   promoCode: opt text;
+ };
+type OrderId = nat;
+type Order = 
+ record {
+   createdAt: Timestamp;
+   deliveryAddress: Address;
+   deliveryChargeInr: nat;
+   discountInr: nat;
+   id: OrderId;
+   items: vec OrderItem;
+   paymentMethod: PaymentMethod;
+   promoCode: opt text;
+   status: OrderStatus;
+   statusHistory: vec OrderStatusEntry;
+   subtotalInr: nat;
+   totalInr: nat;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type MonthlyRevenue = 
+ record {
+   month: int;
+   orderCount: nat;
+   revenueInr: nat;
+   year: int;
+ };
+type Material = 
+ variant {
+   fabric;
+   leather;
+   microfiber;
+ };
+type InventoryAlert = 
+ record {
+   productId: ProductId;
+   productName: text;
+   stockCount: nat;
+ };
+type IndianState = text;
+type ExternalBlob = blob;
+type Dimensions = 
+ record {
+   depthCm: nat;
+   heightCm: nat;
+   widthCm: nat;
+ };
+type CustomerSummary = 
+ record {
+   lastOrderAt: Timestamp;
+   orderCount: nat;
+   totalSpentInr: nat;
+   userId: UserId;
+ };
+type Category = 
+ variant {
+   lShaped;
+   oneSeater;
+   sectional;
+   threeSeater;
+   twoSeater;
+ };
+type CartItem = 
+ record {
+   productId: ProductId;
+   quantity: nat;
+ };
+type CartId = text;
+type Cart = 
+ record {
+   items: vec CartItem;
+   updatedAt: Timestamp;
+ };
+type Address = 
+ record {
+   city: text;
+   fullName: text;
+   isDefault: bool;
+   line1: text;
+   line2: opt text;
+   phone: text;
+   pincode: text;
+   state: IndianState;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addDeliveryAddress: (address: Address) -> (UserProfile);
+  addToCart: (cartId: CartId, productId: ProductId, quantity: nat) -> (Cart);
+  addToWishlist: (productId: ProductId) -> (UserProfile);
+  adminBulkUpdateOrderStatus: (ids: vec OrderId, status: OrderStatus, note:
+   opt text) -> (nat);
+  adminChangeOrderStatus: (id: OrderId, status: OrderStatus, note:
+   opt text) -> (opt Order);
+  adminCreatePromoCode: (input: PromoCodeInput) -> (PromoCode);
+  adminDeactivatePromoCode: (code: text) -> (bool);
+  adminGetCustomerOrders: (userId: UserId) -> (vec Order) query;
+  adminGetCustomerSummaries: () -> (vec CustomerSummary) query;
+  adminGetLowStockAlerts: (threshold: nat) -> (vec InventoryAlert) query;
+  adminGetOrderStatusBreakdown: () -> (OrderStatusBreakdown) query;
+  adminGetRevenueByMonth: () -> (vec MonthlyRevenue) query;
+  adminGetSalesStats: () -> (SalesStats) query;
+  adminListAllOrders: () -> (vec Order) query;
+  adminListInventory: () -> (vec Product) query;
+  adminListOrders: () -> (vec Order) query;
+  adminListOrdersByStatus: (status: OrderStatus) -> (vec Order) query;
+  adminListPromoCodes: () -> (vec PromoCode) query;
+  adminSetStock: (id: ProductId, newStock: nat) -> (opt Product);
+  adminUpdateOrderStatus: (id: OrderId, status: OrderStatus, note:
+   opt text) -> (opt Order);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  cancelMyOrder: (id: OrderId) -> (opt Order);
+  clearCart: (cartId: CartId) -> ();
+  createProduct: (input: ProductInput) -> (Product);
+  deleteProduct: (id: ProductId) -> (bool);
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getCart: (cartId: CartId) -> (Cart) query;
+  getMyOrder: (id: OrderId) -> (opt Order) query;
+  getMyOrders: () -> (vec Order) query;
+  getProduct: (id: ProductId) -> (opt Product) query;
+  getSalesAnalytics: () -> (SalesAnalytics) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  isCallerAdmin: () -> (bool) query;
+  listProducts: (filter: opt ProductFilter) -> (vec Product) query;
+  placeOrder: (input: OrderInput) -> (opt Order);
+  removeDeliveryAddress: (index: nat) -> (UserProfile);
+  removeFromCart: (cartId: CartId, productId: ProductId) -> (Cart);
+  removeFromWishlist: (productId: ProductId) -> (UserProfile);
+  saveCallerUserProfile: (name: text, email: opt text, phone: opt text) ->
+   (UserProfile);
+  updateCartItem: (cartId: CartId, productId: ProductId, quantity: nat) ->
+   (Cart);
+  updateProduct: (id: ProductId, input: ProductInput) -> (opt Product);
+  updateProductStock: (id: ProductId, newStock: nat) -> (bool);
+  validatePromoCode: (code: text, cartSubtotalInr: nat) ->
+   (PromoValidation) query;
+}

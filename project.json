@@ -1,0 +1,22 @@
+{
+  "overview": "An end-to-end responsive e-commerce website for selling sofas in India, featuring a full product catalog, cart, checkout with Indian payment methods, user accounts, order tracking, and an admin dashboard.",
+  "features": [
+    "Product catalog with search, filters, and sorting",
+    "Product detail pages with image gallery and customization options",
+    "Shopping cart with promo codes",
+    "Multi-step checkout with Indian address and payment support (UPI, cards, EMI)",
+    "User accounts, order tracking, and wishlist",
+    "Admin dashboard for product and inventory management",
+    "Responsive mobile-first design"
+  ],
+  "category": "e-commerce",
+  "tags": [
+    "sofas",
+    "furniture",
+    "e-commerce",
+    "india",
+    "shopping",
+    "retail"
+  ],
+  "last_updated": "2026-04-23T10:12:52.289Z"
+}
